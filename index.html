@@ -128,7 +128,7 @@ function draw(i,t){const a=arts[i];if(!a||!a.w)return;const x=a.v.getContext('2d
 let last=0;function loop(n){if(n-last>30){last=n;draw(at,n/1000);if(st&&st.ax=='y'){draw(at+1,n/1000);draw(at-1,n/1000)}}if(!still)requestAnimationFrame(loop)}
 const op=place;place=function(d,a){op(d,a);[at-1,at,at+1].forEach(i=>draw(i,still?6:performance.now()/1000))};
 addEventListener('resize',()=>{fit();place(0)});
-let list=[];async function boot(){const q=await fetch('data/index.json',{cache:'no-cache'});const l=(await q.json()).sort(),fresh=l.at(-1)!=list.at(-1);list=l;l.forEach(d=>DAYS[d]=DAYS[d]||1);if(fresh)await setDay(l.at(-1))}
+let list=[];async function boot(){const q=await fetch('data/index.json',{cache:'no-cache'});const l=(await q.json()).sort(),fresh=l.at(-1)!=list.at(-1);list=l;l.forEach(d=>DAYS[d]=DAYS[d]||1);if(fresh)await setDay(l.at(-1));const id=location.hash.slice(1);if(id){history.replaceState(null,'',location.pathname);for(const d of [...l].reverse()){if(DAYS[d]===1){const q=await fetch('data/'+d+'.json');if(q.ok)DAYS[d]=await q.json()}const i=DAYS[d].papers?DAYS[d].papers.findIndex(p=>p.id==id):-1;if(i>=0){if(day.date!=d)await setDay(d);at=i+1;place(0);break}}}}
 boot().then(()=>document.fonts.ready).then(()=>{fit();place(0);requestAnimationFrame(loop)}).catch(()=>sheet(E('h3',{textContent:'The digest did not load'}),E('p',{textContent:'Check your connection and open the app again.'})));
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&list.length)boot().catch(()=>{})});
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
