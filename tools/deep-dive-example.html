@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daily paper: Do clusters steal a disc's spin?</title>
+<style>
+:root{--bg:#0b1020;--card:#141b30;--ink:#eef1fa;--mut:#9aa6c7;--cl:#ffaa3b;--fi:#4ea3ff;--st:#ff5d6c;--ok:#5fe0a0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+main{max-width:520px;margin:0 auto;padding:14px 14px 90px}
+#bar{height:4px;background:#26304f;border-radius:4px}#bar i{display:block;height:100%;background:var(--cl);border-radius:4px;transition:width .3s}
+.tag{color:var(--mut);font-size:13px;margin:10px 0 2px}h1{font-size:22px;line-height:1.2;margin:0 0 10px}
+canvas{width:100%;aspect-ratio:1/.9;background:var(--card);border-radius:14px;display:block}
+p{margin:10px 0}b.k{color:var(--cl)}
+.take{border-left:3px solid var(--ok);padding:6px 10px;background:#10241f;border-radius:0 8px 8px 0}
+.note{font-size:12px;color:var(--mut)}a{color:var(--fi)}
+button{font:inherit;color:var(--ink);background:#222c4c;border:0;border-radius:10px;padding:11px 14px}
+.g{display:flex;gap:8px;flex-wrap:wrap}
+nav{position:fixed;bottom:0;left:0;right:0;background:#0b1020ee;padding:10px;display:flex;gap:8px;justify-content:center}
+nav button{flex:1;max-width:170px}#nx{background:var(--cl);color:#1b1200;font-weight:700}
+</style></head><body><main>
+<div id="bar"><i></i></div><div class="tag" id="tag"></div><h1 id="h"></h1>
+<canvas id="c" width="1000" height="900" role="img"></canvas><div id="body"></div></main>
+<nav><button id="bk">Back</button><button id="re">Replay</button><button id="nx">Next</button></nav>
+<script>
+const C=document.getElementById('c'),x=C.getContext('2d'),CL='#ffaa3b',FI='#4ea3ff',ST='#ff5d6c',OK='#5fe0a0',INK='#eef1fa',MU='#9aa6c7';
+const clamp=v=>Math.max(0,Math.min(1,v)),ease=v=>{v=clamp(v);return v*v*(3-2*v)};
+function rng(s){return()=>(s=(s*16807)%2147483647)/2147483647}
+function T(s,px,py,col=INK,sz=30,al='center'){x.fillStyle=col;x.font=sz+'px system-ui';x.textAlign=al;x.fillText(s,px,py)}
+function L(a,col,w=5,dash=[]){x.strokeStyle=col;x.lineWidth=w;x.setLineDash(dash);x.beginPath();a.forEach((p,i)=>i?x.lineTo(...p):x.moveTo(...p));x.stroke();x.setLineDash([])}
+function D(px,py,r,col,a=1){x.globalAlpha=a;x.fillStyle=col;x.beginPath();x.arc(px,py,r,0,7);x.fill();x.globalAlpha=1}
+function axes(o){const{xl,yl,xr,yr,X=110,Y=50,W=840,H=740}=o;
+ const sx=v=>X+(v-xr[0])/(xr[1]-xr[0])*W, sy=v=>Y+H-(v-yr[0])/(yr[1]-yr[0])*H;
+ L([[X,Y],[X,Y+H],[X+W,Y+H]],MU,3);
+ for(let i=0;i<=4;i++){let a=xr[0]+i*(xr[1]-xr[0])/4,b=yr[0]+i*(yr[1]-yr[0])/4;T(+a.toFixed(1),sx(a),Y+H+34,MU,24);T(+b.toFixed(1),X-12,sy(b)+8,MU,24,'right')}
+ T(xl,X+W/2,Y+H+78,INK,30);x.save();x.translate(30,Y+H/2);x.rotate(-Math.PI/2);T(yl,0,0,INK,30);x.restore();return{sx,sy,X,Y,W,H}}
+function clip(a,fn){x.save();x.beginPath();x.rect(a.X,a.Y,a.W,a.H);x.clip();fn();x.restore()}
+/* points scattered around a published best-fit line: illustrative only */
+function cloud(a,al,be,n,lo,hi,sc,col,t,seed,off=0){const r=rng(seed);clip(a,()=>{for(let i=0;i<n;i++){let X=lo+r()*(hi-lo),g=Math.sqrt(-2*Math.log(r()))*Math.cos(6.283*r()),p=ease(t*2-i/n);D(a.sx(X),a.sy(al*X+be+off+g*sc)-(1-p)*120,9,col,p*.85)}})}
+function fit(a,al,be,col,t,dash=[],off=0){const lo=(a.xa),hi=a.xb,e=lo+(hi-lo)*ease(t);clip(a,()=>L([[a.sx(lo),a.sy(al*lo+be+off)],[a.sx(e),a.sy(al*e+be+off)]],col,6,dash))}
+function key(list,y=80){list.forEach((k,i)=>{D(150,y+i*40,10,k[1]);T(k[0],172,y+i*40+10,INK,28,'left')})}
+function spiral(cx,cy,R,rot,col,n=170){const r=rng(7);for(let i=0;i<n;i++){let q=r(),arm=(i%2)*Math.PI,th=arm+q*5+rot+(r()-.5)*.7,d=R*q;D(cx+d*Math.cos(th),cy+d*Math.sin(th)*.6,4+3*(1-q),col,.85)}}
+function panels(t,list){list.forEach((p,i)=>{const a=axes({xl:p.xl,yl:p.yl,xr:p.xr,yr:p.yr,X:130,Y:30+i*440,W:820,H:320});a.xa=p.xr[0];a.xb=p.xr[1];p.draw(a,t);T(p.name,160,70+i*440,INK,28,'left')})}
+
+const S=[
+{tag:'The hook',h:'A galaxy dives into a cluster. Does it keep its spin?',alt:'A spiral galaxy falls through hot cluster gas and leaves a gas tail',
+ b:`<p>Hot gas in a cluster hits the galaxy like a headwind. This is <b class="k">ram pressure</b>. Gas gets ripped off. What happens to the disc's spin?</p><p>Guess first:</p><div class="g"><button data-a="0">Spin is wrecked</button><button data-a="1">Only gas changes</button><button data-a="0">Nothing at all</button></div><p id="fb"></p><p class="note">Bacchini et al. 2026, GASP survey, <a href="https://arxiv.org/abs/2611.10910" target="_blank" rel="noopener">arXiv:2611.10910</a></p>`,
+ d(t){const g=x.createRadialGradient(850,450,20,850,450,520);g.addColorStop(0,'#5a2a55');g.addColorStop(1,'#141b30');x.fillStyle=g;x.fillRect(0,0,1000,900);
+  const px=190+330*ease(t);for(let i=0;i<90;i++){let q=((i*.137+t*1.7)%1),y=330+(i*53)%240;D(px-60-q*380,y+Math.sin(i+q*6)*20,7,ST,(1-q)*ease(t*2-.4))}
+  spiral(px,450,190,t*9,'#bfd6ff');T('cluster gas',820,120,MU);T('stripped gas tail',220,720,ST)}},
+{tag:'The data',h:'81 discs, two neighbourhoods',alt:'Flow from MUSE spectra to velocities, masses and spin',
+ b:`<p>MUSE maps stars and ionised gas in galaxies at z ≈ 0.05. The parent sample has 118: 76 in clusters and 42 in low-density places. After cuts, <b class="k">81</b> discs give Tully-Fisher velocities (51 cluster, 30 field or group).</p><p><b>Spin j</b> is angular momentum per unit mass: roughly size × rotation speed.</p><p class="note">Stellar mass comes from SED fitting. Gas mass is <b>inferred from Hα</b> by inverting the Schmidt-Kennicutt law. Remember that.</p>`,
+ d(t){const s=[['MUSE cube','spectrum in every pixel'],['Velocity maps','pPXF (stars), 3D-Barolo (gas)'],['Masses','stars: SED · gas: from Hα'],['Scaling laws','M vs V_flat and j vs M']];
+  s.forEach((v,i)=>{let p=ease(t*5-i);x.globalAlpha=p;x.fillStyle='#232e52';x.fillRect(140,50+i*215,720,140);T(v[0],500,110+i*215,CL,40);T(v[1],500,160+i*215,INK,30);if(i<3){L([[500,190+i*215],[500,262+i*215]],MU,6);D(500,190+i*215+((t*9+i)%1)*72,11,OK,p)}x.globalAlpha=1})}},
+{tag:'Figure 1',h:'Rotation and turbulence, ring by ring',alt:'Schematic rotation curves for stars and gas',
+ b:`<p><b>Axes:</b> radius in disc scale lengths (R/Rd) against speed. The paper also plots dispersion σ and V/σ, coloured by stellar mass.</p><p><b>Look at:</b> bigger galaxies rotate faster. Gas reaches further in the field (median 4.0 Rd) than in clusters (2.8 Rd). Stars show no such difference.</p><p class="take">Clusters trim the gas disc. The stars don't notice. Typical σ: stars 44 km/s, gas about 44–45 km/s (only rings with σ ≥ 30). (V/σ) for stars is about 2.</p>`,
+ d(t){const mk=(n,name,end,col)=>({name,xl:'R / Rd',yl:'V rot (km/s)',xr:[0,6],yr:[0,330],draw(a){clip(a,()=>end.forEach(([v,R,c])=>{let p=[];for(let r=0;r<=R*ease(t)+.01;r+=.1)p.push([a.sx(r),a.sy(v*(1-Math.exp(-r/.9)))]);L(p,c,7)}))}});
+  panels(t,[mk(0,'Stars: cluster ≈ field',[[280,3.1,'#ffd24a'],[190,3,'#e0655a'],[110,2.9,'#9b59c9']]),mk(1,'Gas: field (blue) reaches further',[[250,4,FI],[250,2.8,CL],[130,4,FI],[130,2.8,CL]])])}},
+{tag:'Figure 2',h:'Tully-Fisher: the line doesn’t budge',alt:'Cluster and field Tully-Fisher fits lie on top of each other',
+ b:`<p><b>Axes:</b> log flat rotation speed against log mass (left panel stars, right panel all baryons).</p><p><b>Look at:</b> the orange and blue lines. Slopes: stellar <b class="k">3.58</b>, baryonic <b class="k">3.48</b>. Orthogonal scatter is only 0.06 dex. The fit posteriors (small panels) overlap.</p><p class="take">No environmental signal. Offsets are consistent with zero.</p>`,
+ d(t){panels(t,[['Stellar',3.57,2.46,3.55,2.48,'log M★'],['Baryonic',3.37,3.01,3.49,2.71,'log Mbar']].map((v,i)=>({name:v[0],xl:'log V_flat',yl:v[5],xr:[1.8,2.6],yr:[8.5,12],draw(a){cloud(a,v[1],v[2],30,1.85,2.45,.18,FI,t,11+i);cloud(a,v[3],v[4],51,1.85,2.45,.18,CL,t,31+i);fit(a,v[1],v[2],FI,t*1.6-.5);fit(a,v[3],v[4],CL,t*1.6-.6,[22,16])}})));key([['field',FI],['cluster',CL]],130)}},
+{tag:'Figure 3',h:'Spin vs mass: only the gas blinks',alt:'Three spin mass relations; only the gas one separates by environment',
+ b:`<p><b>Axes:</b> log mass against log spin j, for stars, gas and baryons. Tap to switch.</p><div class="g"><button data-m="0">Stars</button><button data-m="1">Gas</button><button data-m="2">Baryons</button></div><p id="fb"></p><p class="take">Stars and baryons match. Cluster gas sits <b>0.16 ± 0.06 dex lower</b> than field gas (p = 0.008).</p>`,
+ m:1,d(t){const v=[['log M★',.67,-4.01,.70,-4.26,29,44,'Stars: slope 0.68, offset +0.10 ± 0.05 (not firm)'],['log M gas',.80,-4.69,.71,-4.05,19,30,'Gas: slope 0.77, offset −0.16 ± 0.06'],['log Mbar',.65,-3.90,.69,-4.27,27,44,'Baryons: slope 0.68, offset +0.05 ± 0.04']][this.m];
+  const a=axes({xl:v[0],yl:'log j (kpc km/s)',xr:[8,12],yr:[1.5,4]});a.xa=8;a.xb=12;cloud(a,v[1],v[2],v[5],8.8,11,.15,FI,t,5);cloud(a,v[3],v[4],v[6],8.8,11,.14,CL,t,9);fit(a,v[1],v[2],FI,t*1.6-.5);fit(a,v[3],v[4],CL,t*1.6-.6,[22,16]);key([['field',FI],['cluster',CL]]);T(v[7],540,775,OK,27)}},
+{tag:'Figure 4',h:'More stripping, more deficit? No.',alt:'Gas spin of stripped galaxies sits below the control relation at every stripping stage',
+ b:`<p><b>Axes:</b> same as Figure 3, coloured by stripping stage, from none to fully stripped. Shown here: the gas panel.</p><p><b>Look at:</b> stripped galaxies (red line) sit below the control (blue). But stronger stripping does not push them further down.</p><p class="take">Gas deficit −0.16 dex, with no significant trend with stripping stage. For stars, the most extreme strippers sit slightly high (+0.17 ± 0.07).</p>`,
+ d(t){const a=axes({xl:'log M gas',yl:'log j gas',xr:[8,11.5],yr:[2,3.8]});a.xa=8;a.xb=11.5;cloud(a,.80,-4.74,27,8.6,10.6,.13,FI,t,3);['#66c2a5','#fc8d62','#8da0cb','#e78ac3','#a6d854','#ffd92f'].forEach((c,i)=>cloud(a,.71,-4.05,7,8.7,10.5,.13,c,t*1.3-i*.12,40+i));fit(a,.80,-4.74,FI,t*1.5-.4,[22,16]);fit(a,.71,-4.05,ST,t*1.5-.5);key([['control',FI],['stripped (red line)',ST]])}},
+{tag:'The twist',h:'Why does gas spin look low?',alt:'The gas disc shrinks and its Halpha brightens, moving a point down and right relative to the relation',
+ b:`<p>1. Stripping cuts off the outer disc, where spin is high.</p><p>2. Star formation is boosted (about 0.2 dex), so Hα brightens.</p><p>3. Gas mass is read from Hα, so it looks <b>bigger</b>.</p><p class="take">The point moves down and right. The authors blame this, not disturbed rotation.</p>`,
+ d(t){const c=300,r=270-110*ease(t*2);x.globalAlpha=.25;D(500,c,270,MU);x.globalAlpha=1;spiral(500,c,r*1.4,t*6,t>.5?'#ff9ccf':'#bfd6ff',220);T('gas disc shrinks, Hα brightens',500,70);
+  L([[170,780],[850,520]],FI,7);const p=ease(t*1.7-.6),px=470+110*p,py=665+55*p;D(px,py,22,ST);T('control relation',800,500,FI,28);T('lower j, more inferred mass',px,py+60,ST,28)}},
+{tag:'Figure C.1 (appendix)',h:'Is the disc getting puffier?',alt:'Median V over sigma by stripping stage',
+ b:`<p><b>Axes:</b> stripping stage against V/σ (rotation over random motion), stars on top, gas below.</p><p><b>Look at:</b> stars show no change. Gas drifts down slightly, but the trend is not statistically firm.</p><p class="note">Bar heights are read by eye from the figure. Stages with 2–3 galaxies are very uncertain.</p>`,
+ d(t){const n=['none','weak','mild','strong','extr.','trunc.','full'];[[[2,3.7,2.6,2,1.8,2,1.4],5,'Stars V/σ'],[[10.3,9.7,7,7.2,10,3.8],15,'Gas V/σ']].forEach(([v,m,l],k)=>{T(l,80,50+k*440,INK,30,'left');v.forEach((q,i)=>{let h=q/m*300*ease(t*2-i*.12);x.fillStyle=k?FI:CL;x.fillRect(90+i*125,390+k*440-h,80,h);T(n[i],130+i*125,425+k*440,MU,24)})})}},
+{tag:'Figure C.2 (appendix)',h:'Change the tracer, same answer',alt:'Baryonic Tully-Fisher is the same using fiducial, gas or star velocities',
+ b:`<p>Baryonic Tully-Fisher, with speed from the combined curve, the gas only, or the stars only.</p><p class="take">Stripped and control galaxies agree in all three, within about 2 standard errors.</p>`,
+ d(t){const i=Math.min(2,Math.floor(t*3)),v=[['Fiducial V',3.60,2.45,3.10,3.61],['Ionised gas V',3.25,3.23,3.39,3.01],['Stellar V',3.39,2.89,3.25,3.24]][i];const a=axes({xl:'log V_flat',yl:'log Mbar',xr:[1.8,2.6],yr:[8.5,12]});a.xa=1.8;a.xb=2.6;cloud(a,v[3],v[4],30,1.85,2.45,.18,FI,1,8);cloud(a,v[1],v[2],51,1.85,2.45,.16,ST,1,18);fit(a,v[3],v[4],FI,1,[22,16]);fit(a,v[1],v[2],ST,1);key([['control',FI],['stripped',ST]]);T(v[0],700,740,CL,40)}},
+{tag:'Figure C.3 (appendix)',h:'Does infall history matter?',alt:'Phase space diagram of cluster galaxies',
+ b:`<p><b>Axes:</b> distance from cluster centre against speed relative to the cluster. Where a galaxy sits hints at when it fell in.</p><p><b>Look at:</b> high-spin galaxies are mostly jellyfish near the centre. Offsets in j do not track infall time.</p><p class="take">No clear link between spin and infall epoch, though the ancient and first-infall bins are tiny.</p>`,
+ d(t){const a=axes({xl:'distance / R vir',yl:'|V| / σ cluster',xr:[0,2],yr:[0,4]});x.globalAlpha=.18;x.fillStyle=FI;x.fillRect(a.sx(1.5),a.sy(1.8),a.sx(2)-a.sx(1.5),a.sy(0)-a.sy(1.8));x.fillStyle=OK;x.fillRect(a.X,a.sy(2),a.sx(1.5)-a.X,a.sy(1)-a.sy(2));x.fillStyle=CL;x.fillRect(a.X,a.sy(1),a.sx(1.5)-a.X,a.sy(0)-a.sy(1));x.globalAlpha=1;
+  const r=rng(77);for(let i=0;i<44;i++){let d=r()*r()*1.9+.05,v=r()*3.2*(1-d/3);D(a.sx(2+(d-2)*ease(t*1.8-i/80)),a.sy(v),11,i%3?'#e78ac3':'#ffd92f')}T('first',a.sx(1.75),a.sy(.9),FI);T('recent',a.sx(.8),a.sy(1.6),OK);T('intermediate',a.sx(.9),a.sy(.5),CL)}},
+{tag:'Figure C.4 (appendix)',h:'A toy model tests the twist',alt:'Predicted and measured offsets from truncation alone and with a star formation boost',
+ b:`<p>An exponential Hα disc is cut at the observed radius (2.9 Rd), then star formation is boosted by 0.2 dex.</p><p><b>Look at:</b> cutting alone barely moves the point. Adding the boost gets close to the data.</p><p class="take">The boost does most of the work. Per stripping stage, the model misses some points, notably truncated discs in Hα.</p>`,
+ d(t){T('Offset from control relation (dex)',500,70);[['Cut only',-.04,.03],['Cut + SF boost',-.16,-.09],['Measured',-.13,-.11]].forEach((v,i)=>{let y=220+i*230;T(v[0],60,y-55,INK,34,'left');[v[1],v[2]].forEach((q,k)=>{let w=q*2800*ease(t*3-i);x.fillStyle=k?FI:ST;x.fillRect(650+Math.min(0,w),y-30+k*60,Math.abs(w),44);T((q>0?'+':'')+q+(k?' (M gas)':' (L Hα)'),680+(q>0?90:0),y+2+k*60,INK,26,'left')})});L([[650,130],[650,800]],MU,3,[10,10])}},
+{tag:'Figure D.1 (appendix)',h:'Did we capture all the spin?',alt:'Cumulative spin profiles flattening with radius',
+ b:`<p><b>Axes:</b> radius against the fraction of j enclosed. A curve that flattens has <b>converged</b>.</p><p>Converged: stars 73/74, baryons 71/74, gas only <b class="k">52/75</b>.</p><p class="take">The gas, where the signal is, converges worst. Including unconverged cases shrinks the gas offset to −0.10 ± 0.06.</p>`,
+ d(t){panels(t,[['Stars / baryons: flatten out',[2,2.2,2.4,2.6,3]],['Gas: many still rising',[1.6,2.5,4,6,9]]].map(([name,s])=>({name:'',xl:name,yl:'j(<R) / j max',xr:[0,8],yr:[0,1],draw(a){clip(a,()=>s.forEach((k,i)=>{let p=[];for(let r=0;r<=8*ease(t);r+=.15){let u=r/k*1.7;p.push([a.sx(r),a.sy(1-Math.exp(-u)*(1+u+u*u/2))])}L(p,['#9b59c9','#c0498f','#e0655a','#f59a3d','#ffd24a'][i],6)}))}})))}},
+{tag:'Figure D.2 (appendix)',h:'Skip the gas-mass conversion',alt:'Spin versus Halpha luminosity for control and stripped galaxies',
+ b:`<p><b>Axes:</b> Hα luminosity against Hα spin. No Schmidt-Kennicutt law needed.</p><p><b>Look at:</b> stripped galaxies still sit lower. Cluster and field slopes (0.61, 0.63) now agree.</p><p class="take">The deficit is not just a product of the gas-mass recipe. The slope difference in Figure 3 largely is.</p>`,
+ d(t){const a=axes({xl:'log L Hα (erg/s)',yl:'log j Hα',xr:[39.5,43.5],yr:[1.5,4]});a.xa=39.5;a.xb=43.5;cloud(a,.59,-21.38,18,40.3,42.3,.22,FI,t,13);cloud(a,.61,-22.42,30,40.3,42.3,.2,ST,t,23);fit(a,.59,-21.38,FI,t*1.5-.4,[22,16]);fit(a,.61,-22.42,ST,t*1.5-.5);key([['control',FI],['stripped',ST]])}},
+{tag:'Figure D.3 (appendix)',h:'What if we add the bulge?',alt:'Bulge inclusion lowers spin of a few galaxies and flattens the slope',
+ b:`<p>Same as the stellar panel of Figure 3, now counting the bulge.</p><p class="take">Most galaxies barely move. The slope goes from 0.68 to 0.60; the paper calls the two fits consistent. One bulge-heavy S0/a drops about 0.4 dex.</p>`,
+ d(t){const a=axes({xl:'log M★',yl:'log j★',xr:[8.5,12],yr:[1.5,4]});a.xa=8.5;a.xb=12;cloud(a,.68,-4.12,55,9,11.2,.15,'#6c7cff',1,61);fit(a,.68,-4.12,INK,1);const p=ease(t*1.6-.3);fit(a,.68+(.60-.68)*p,-4.12+(-3.39+4.12)*p,ST,1,[22,16]);[[10.1,2.9,.4],[10.5,3.0,.2],[9.7,2.6,.12]].forEach(([m,j,dj])=>{L([[a.sx(m),a.sy(j)],[a.sx(m),a.sy(j-dj*p)]],ST,4);D(a.sx(m),a.sy(j-dj*p),14,ST)});key([['disc only (white)',INK],['disc + bulge (red)',ST]])}},
+{tag:'Wrap up',h:'What to remember',alt:'Summary of the three results',
+ b:`<p><b>Results:</b> Tully-Fisher and stellar/baryonic spin relations show no detectable environment dependence. S0s follow the same stellar relations, which fits a "faded spiral" origin.</p><p><b>Caveats:</b> small targeted sample; gas mass inferred from Hα; MUSE reaches only a few disc scale lengths; "no detection" is not proof of no effect.</p><p><b>For your TF and Fall work</b> (my suggestions):</p><p>• Use it as a z ≈ 0 environment comparison.<br>• Test offsets by shuffling environment labels, as they do.<br>• Check whether your gas quantities depend on star formation rate.<br>• Compare velocity definitions and mass ranges before comparing slopes.</p><p><a href="https://arxiv.org/abs/2611.10910" target="_blank" rel="noopener">Read the paper and see the original figures</a></p>`,
+ d(t){[['Tully-Fisher','same',OK],['Stellar spin','same',OK],['Baryonic spin','same',OK],['Gas spin','0.16 dex low',ST]].forEach((v,i)=>{let p=ease(t*4-i*.7);x.globalAlpha=p;x.fillStyle='#232e52';x.fillRect(80,60+i*205,840,160);T(v[0],130,155+i*205,INK,46,'left');T(v[1],880,155+i*205,v[2],46,'right');x.globalAlpha=1})}}
+];
+let i=0,t0=0;const still=matchMedia('(prefers-reduced-motion: reduce)').matches,$=id=>document.getElementById(id);
+function show(n){i=(n+S.length)%S.length;const s=S[i];$('tag').textContent=(i+1)+' / '+S.length+' · '+s.tag+(i>1&&i<S.length-1?' · redrawn schematic, not the real data':'');$('h').textContent=s.h;$('body').innerHTML=s.b;C.setAttribute('aria-label',s.alt);document.querySelector('#bar i').style.width=(i+1)/S.length*100+'%';$('nx').textContent=i==S.length-1?'Start again':'Next';t0=performance.now();scrollTo(0,0)}
+function frame(now){x.clearRect(0,0,1000,900);S[i].d(still?1:clamp((now-t0)/(i==8?6000:4000)));requestAnimationFrame(frame)}
+$('nx').onclick=()=>show(i+1);$('bk').onclick=()=>show(Math.max(0,i-1));$('re').onclick=()=>t0=performance.now();
+$('body').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.a!==undefined)$('fb').textContent=b.dataset.a=='1'?'Yes. Stars keep their spin; only the gas relation shifts.':'Not quite. Only the gas relation shifts.';if(b.dataset.m!==undefined){S[i].m=+b.dataset.m;t0=performance.now()}};
+addEventListener('keydown',e=>{if(e.key=='ArrowRight')show(i+1);if(e.key=='ArrowLeft')show(Math.max(0,i-1))});
+show(0);requestAnimationFrame(frame);
+</script></body></html>
