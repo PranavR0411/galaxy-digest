@@ -55,7 +55,7 @@ function clean(o){if(!o||typeof o!='object'||typeof o.h!='string'||!Array.isArra
 
 /* Opens a deep dive over the app. o: {id, field, accent, credit, scenes, onclose, onretry}. Returns {add, status}. */
 function open(o){const E=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e},ab=new AbortController(),on=(e,n,f,x={})=>e.addEventListener(n,f,{...x,signal:ab.signal});
- const rich=(e,s)=>{s.split(/([_^](?:\([^)]*\)|★|[A-Za-z0-9]+))/).forEach(q=>/^[_^]/.test(q)?e.append(E(q[0]=='_'?'sub':'sup',{textContent:q.slice(1).replace(/^\(|\)$/g,'')})):e.append(q));return e};
+ const rich=(e,s)=>{s.split(/([_^](?:\([^)]*\)|★|[A-Za-z0-9]+(?:\.\d+)?))/).forEach(q=>/^[_^]/.test(q)?e.append(E(q[0]=='_'?'sub':'sup',{textContent:q.slice(1).replace(/^\(|\)$/g,'')})):e.append(q));return e};
  const root=E('div',{id:'dive'}),dk=E('div',{className:'dk'}),bar=E('div',{className:'bar'}),img=E('img'),cap=E('p'),fig=E('div',{className:'fig'},E('div',{},img),cap,E('button',{textContent:'Close figure',onclick:()=>fig.classList.remove('on')})),msg=E('div',{className:'msg'});msg.setAttribute('aria-live','polite');msg.hidden=true;
  root.setAttribute('role','dialog');root.setAttribute('aria-label','Deep dive');root.style.setProperty('--f',o.field);root.style.setProperty('--a',o.accent);
  const close=()=>{ab.abort();root.remove();o.onclose&&o.onclose()};
