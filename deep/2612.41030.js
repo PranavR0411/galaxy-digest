@@ -1,7 +1,5 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#4b1032"><title>Deep dive: metallicity gradients before z = 7.5</title><link rel="stylesheet" href="player.css"></head><body>
-<script src="player.js"></script><script>
-const Y='#ffe08a',P='#ff5f96',W='#fff5ea',F=(n,name,alt)=>({src:'fig/2612.41030-'+n+'.webp',name,alt});
+(window.DIVES=window.DIVES||{})['2612.41030']=({S,R,G,TAU,still})=>{
+const Y='#ffe08a',P='#ff5f96',W='#fff5ea',F=(n,name,alt)=>({src:(window.FIGS||{})['2612.41030-'+n]||'deep/fig/2612.41030-'+n+'.webp',name,alt});
 const five=[[9.311,9.20,0,.06,'3686'],[8.510,9.57,-.10,.07,'10646'],[7.891,7.85,.12,.19,'24531'],[7.881,9.15,.38,.21,'60157'],[7.615,8.57,-.04,.07,'8259']],sg=v=>(v>0?'+':v<0?'−':'')+Math.abs(v);
 function slit(k,t,g,cols,data,line,r,yt,xt){const{w,h}=k,X=w*.58,Yc=h*.185,Z=Math.min(w*.17,h*.155),c=Math.SQRT1_2,px=n=>[X+(n-7)*Z*.2*c*1.25,Yc+(n-7)*Z*.2*c*1.25];
  k.bg(t,25);k.disc(X,Yc,Z,g,t,260,.72,.5);const a=S(t,.3,1.1),sw=Z*.17;k.x.save();k.x.translate(X,Yc);k.x.rotate(Math.PI/4);k.x.strokeStyle=W;k.x.globalAlpha=a;k.x.lineWidth=1.6;[-1,0,1].forEach(j=>k.x.strokeRect(j*Z*1.26-Z*.61,-sw,Z*1.22,sw*2));k.x.restore();
@@ -9,7 +7,7 @@ function slit(k,t,g,cols,data,line,r,yt,xt){const{w,h}=k,X=w*.58,Yc=h*.185,Z=Mat
  const A=k.ax(r,[.16,.95,.5,.86],'Distance from centre (kpc)','12 + log(O/H)',xt,yt);
  const f=S(t,3.4,4.6);if(f>0){const m=data.reduce((s,d)=>s+d[1],0)/data.length;for(let i=0;i<34;i++){const s=line[1]+G(i+300)*line[2],o=G(i+800)*line[3];k.l([[A.X(r[0]),A.Y(line[0]+line[1]*m+o+s*(r[0]-m))],[A.X(r[0]+(r[1]-r[0])*f),A.Y(line[0]+line[1]*m+o+s*(r[0]+(r[1]-r[0])*f-m))]],P,1,.28)}k.l([[A.X(r[0]),A.Y(line[0]+line[1]*r[0])],[A.X(r[0]+(r[1]-r[0])*f),A.Y(line[0]+line[1]*(r[0]+(r[1]-r[0])*f))]],W,3)}
  data.forEach(([n,d,z,e],i)=>{const q=S(t,1.1+i*.22,2+i*.22),p=px(n),x=p[0]+(A.X(d)-p[0])*q,y=p[1]+(A.Y(z)-p[1])*q;if(q>.98)k.err(x,A.Y(z-e),A.Y(z+e),Y,.8);k.g(x,y,13,Y,q?.9:0);k.dot(x,y,q?4.5:0,Y)})}
-Deep({id:'2612.41030',field:'#4b1032',accent:'#ffb08f',credit:'Zhou et al. 2026, arXiv:2612.41030, CC BY 4.0 (creativecommons.org/licenses/by/4.0), cropped.',scenes:[
+return({id:'2612.41030',field:'#4b1032',accent:'#ffb08f',credit:'Zhou et al. 2026, arXiv:2612.41030, CC BY 4.0 (creativecommons.org/licenses/by/4.0), cropped.',scenes:[
 {h:'Spatially resolved metallicities in galaxies during the epoch of reionization',ref:'arXiv:2612.41030, animated walk-through',pts:['~JWST/NIRSpec prism, 5 galaxies, z = 7.6–9.3. How are metals arranged inside galaxies this early?','~Swipe up. Every figure in the paper is here, redrawn and in its original form.'],
  draw(k,t){k.bg(t,90);k.spiral(k.w/2,k.h*.48,Math.min(k.w*.6,k.h*.72),t)}},
 {h:'A gradient records how a galaxy grew',ref:'Section 1',pts:['Negative: metal-rich centre; inside-out disc formation','Flat or positive: metals redistributed or diluted by outflows, mergers, tidal interactions or metal-poor CGM accretion'],
@@ -35,4 +33,4 @@ Deep({id:'2612.41030',field:'#4b1032',accent:'#ffb08f',credit:'Zhou et al. 2026,
 {h:'What the paper establishes',tall:.72,ref:'Section 5',link:'https://arxiv.org/abs/2612.41030',pts:['#Results','Pixel-level ∇Z from NIRSpec/MSA prism + NIRCam at z = 7.6–9.3; reusable across the MSA archive','Flat, negative and positive gradients coexist: no single mechanism','No significant ∇Z–M_★ relation; mean above TNG, EAGLE, SIMBA, FIRE-2','#Caveats the authors state','N = 5; larger sample needed to test the mass relation','Slit samples one direction, so azimuthal asymmetry can bias ∇Z','Discs assumed circular and thin for deprojection','3686: tidal tail makes its SED mass unreliable; literature value used'],
  draw(k,t){k.bg(t,40);five.forEach(([z,m,g],i)=>{const q=S(t,i*.25,.8+i*.25),X=k.w*(.12+i*.19);k.disc(X,k.h*.42,Math.min(k.w*.085,k.h*.3)*q+.1,g*2.8,t+i,120,.85,.65);k.t(sg(g),X,k.h*.92,16,'center',W,700,q)})}}
 ]});
-</script></body></html>
+};
