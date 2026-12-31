@@ -1,0 +1,351 @@
+{
+ "date": "2026-12-31",
+ "listing": "2026-12-30",
+ "papers": [
+  {
+   "id": "2612.47127",
+   "title": "Tracing Quiescent Galaxy Stellar Halo Assembly in Field and Cluster Environments Through Extended Rest-frame Color Profiles",
+   "field": "blue",
+   "art": "redden",
+   "cap": "Drift of halo colour gradient in clusters, mag/dex/Gyr",
+   "sum": [
+    "Galaxies that no longer form stars keep a record of past mergers in their faint outer haloes. The authors measured colour from centre to outskirts in 90,572 such galaxies, in clusters and in the field. Massive galaxies build bluer haloes over time, as expected from swallowing small neighbours. Low-mass galaxies in clusters do the opposite: their outskirts redden fastest."
+   ],
+   "did": [
+    "90,572 quiescent galaxies, log M_★ ≥ 9.66, 0.1 ≤ z ≤ 1; CLAUDS + HSC-SSP",
+    "Rest-frame U−g profiles to 10 R_e; inner < 2 R_e, halo 2–10 R_e",
+    "2131 cluster galaxies against field samples matched in M_★ and z",
+    "Compared with merger simulations and simple stellar population models"
+   ],
+   "found": [
+    "Cluster galaxies redder at all radii: by 0.15 (low mass) and 0.18 mag (high mass)",
+    "Inner gradients −0.10 to −0.19 mag/dex; no clear trend with z or environment",
+    "High-mass halo gradients steepen: −0.065 (cluster), −0.051 (field) mag/dex/Gyr",
+    "Low-mass cluster haloes drift the other way: about +0.021 mag/dex/Gyr",
+    "High-mass evolution matches minor-merger models, not major-merger ones"
+   ],
+   "cav": [
+    "Photometry alone cannot separate age from metallicity gradients",
+    "Models assume no dust and a single burst of star formation",
+    "Newly quenched galaxies may affect the low-mass field trend",
+    "Robust ages and metallicities need IFU spectra or resolved SED fits"
+   ]
+  },
+  {
+   "id": "2612.47004",
+   "title": "BEES: Ionization and gas dynamics around z~6 quasars with the JWST NIRSpec Integral Field Unit",
+   "field": "rust",
+   "art": "rotator",
+   "cap": "J158−14: ionized gas velocity across the host, km/s",
+   "sum": [
+    "Bright quasars in the young Universe should disturb the galaxies around them, but it is unclear how soon. JWST mapped the glowing gas around five quasars at z ~ 6 thought to have switched on recently. The gas is mostly lit by young stars, moves slowly and shows no sign of quasar-driven winds. One host may contain a rotating gas disc."
+   ],
+   "did": [
+    "5 quasars at z ~ 6 with small proximity zones; ~19 h of JWST/NIRSpec IFU",
+    "Quasar light subtracted with q3dfit to reveal the host gas",
+    "Moment maps of Hα and [O III]; BPT and VO87 line-ratio diagnostics"
+   ],
+   "found": [
+    "Extended emission in 4 of 5; mostly ionized by star formation",
+    "J2229+1457 is the only one with a prominent quasar-ionized part",
+    "No fast outflows; typical line widths σ ~ 200 km/s",
+    "J158−14: gradient of ±400 km/s with Δv/σ ~ 1, possible rotation",
+    "SFR ~300 M☉/yr; J158−14 far higher, ~4000 M☉/yr"
+   ],
+   "cav": [
+    "Stellar masses from metallicity are poorly constrained by weak [N II]",
+    "Local metallicity calibrations may not hold at z ~ 6; O/H probably too high",
+    "Mild, compact or stellar-driven outflows cannot be ruled out",
+    "J158−14 velocity map is patchy, so its rotation axis is uncertain"
+   ]
+  },
+  {
+   "id": "2612.47069",
+   "title": "Why Inner Globular Clusters Host More X-Ray Binaries",
+   "field": "blue",
+   "art": "compact",
+   "cap": "Slope of X-ray binary number with radius",
+   "sum": [
+    "Star clusters near the centre of a galaxy seem to host more X-ray binaries, and it was unclear why. The authors measured X-rays from 3999 globular clusters in 17 galaxies, together with new cluster sizes. Clusters at 1 kpc host about twice as many binaries as those at 10 kpc. Once size is included the trend vanishes on average: inner clusters are simply more compact."
+   ],
+   "did": [
+    "3999 globular clusters, 17 galaxies in Virgo and Fornax",
+    "Chandra X-ray excess measured at each cluster; HST half-light radii",
+    "Poisson model: number depends on luminosity, colour, size and radius",
+    "Checked with simulated X-ray images and matched cluster pairs"
+   ],
+   "found": [
+    "About 2× more binaries at 1 kpc than at 10 kpc, at fixed luminosity and colour",
+    "Radial exponent with size included: 0.01 ± 0.09",
+    "Number scales as (encounter rate)^0.77, ± 0.04",
+    "3σ hint of opposite trends for luminous and faint clusters"
+   ],
+   "cav": [
+    "Luminosity stands in for cluster mass",
+    "Radii are projected, so true radial trends are steeper",
+    "Fields end near 10–15 kpc",
+    "Collision-rate result depends on how cluster sizes are modelled"
+   ]
+  },
+  {
+   "id": "2612.46976",
+   "title": "Radio and Far-Infrared Properties of Two Green Pea Galaxies: qIR in Local Analogues of High-z Star-Forming Galaxies",
+   "field": "petrol",
+   "art": "synchrotron",
+   "cap": "J0749+33 radio flux, log axes, with synchrotron fit",
+   "sum": [
+    "Green peas are nearby compact starbursts that resemble the galaxies of the early Universe, and they had seemed too faint in radio. The authors built a detailed radio spectrum of one and measured its infrared light directly. It sits on the normal infrared–radio relation, with no large deficit. Radio light can therefore still trace star formation in such systems."
+   ],
+   "did": [
+    "J0749+33 (z = 0.273) and J0926+44 (z = 0.181)",
+    "New uGMRT 0.40 and 1.25 GHz data plus LOFAR, GMRT and VLA",
+    "Bayesian split into thermal and synchrotron emission",
+    "Spitzer 70 and 160 µm photometry for the infrared luminosity"
+   ],
+   "found": [
+    "J0749+33: single synchrotron power law, α = −0.77 (+0.05, −0.08)",
+    "Thermal fraction ≲ 25% at 1 GHz (3σ)",
+    "q_(TIR) ≈ 2.6: first direct value for a green pea, on the local relation",
+    "Magnetic field ~60 µG; radio SFR ~100 M☉/yr, nearly 2× the optical–UV value",
+    "J0926+44 has a flatter spectrum, α = −0.53 ± 0.13"
+   ],
+   "cav": [
+    "J0926+44: flat synchrotron or free-free absorption cannot be told apart",
+    "J0926+44 has no total infrared luminosity, so no direct q",
+    "Larger multi-frequency sample needed to separate burst age, escape and losses"
+   ]
+  },
+  {
+   "id": "2612.45485",
+   "title": "Correcting underestimated surface densities of molecular clouds derived from Herschel images by single-temperature fitting",
+   "field": "petrol",
+   "art": "coremass",
+   "cap": "Median core mass relative to the truth",
+   "sum": [
+    "Maps of gas in star-forming clouds usually assume one dust temperature per pixel, which hides cold, dense material. The author used radiative transfer models to build a correction that depends only on the measured surface density and the radiation field. On test models it brings core masses from 61% to 96% of the true value. In a dense part of Aquila the total rises by a factor of 1.89."
+   ],
+   "did": [
+    "Calibrated on 2086 embedded cores and 7 filaments, radiative transfer",
+    "Correction is an explicit function of the fitted surface density",
+    "Extended to radiation fields G_0 = 0.98–483",
+    "Tested on 1815 other cores, the filaments and a simulated region"
+   ],
+   "found": [
+    "One temperature–column relation fits the models with 2.4% scatter",
+    "Median core mass: 0.61 → 0.96 of the truth",
+    "Filament linear densities: 0.60–0.96 → 0.93–1.01",
+    "Simulated region total: 0.66 → 0.92",
+    "Aquila dense area: ×1.89; median temperature 15.0 → 12.2 K"
+   ],
+   "cav": [
+    "Real clouds: errors ~30% (diffuse) and ~50% (dense)",
+    "Dust opacity adds a further factor of ~1.5–2",
+    "Core centres stay underestimated by 14% in the median",
+    "Assumes external heating only; protostellar core masses need caution"
+   ]
+  },
+  {
+   "id": "2612.46992",
+   "title": "Three-dimensional dust density map of the Milky Way from Gaia DR4 XP reddenings",
+   "field": "petrol",
+   "art": "clouds",
+   "cap": "Dust lanes and cavities around the Sun (illustration)",
+   "sum": [
+    "Dust dims and reddens starlight, so its layout must be known to study the Milky Way. The authors combined Gaia DR4 distances and reddenings for about 504 million stars into a 3D dust map. Dense clouds line up along lanes thousands of light-years long, with emptier cavities between them. Close to the Sun it agrees best with independent data among five maps."
+   ],
+   "did": [
+    "~504 million stars with Gaia DR4 parallaxes and XP reddenings",
+    "Reddenings calibrated against LAMOST star pairs",
+    "Multiscale Bayesian model; 3.44′ grid, 512 shells out to 12 kpc"
+   ],
+   "found": [
+    "Clouds trace kpc-scale lanes separated by low-density cavities",
+    "Low-reddening region of ~150–250 pc around the Sun: the Local Bubble",
+    "Median residual only +0.94 mmag for 3.05 million test stars",
+    "Within 1.25 kpc: scatter 24 mmag, closest agreement of five maps",
+    "Young stars and dust often offset by several hundred pc"
+   ],
+   "cav": [
+    "Limited by background-star sampling, extinction selection and distance errors",
+    "Median support depth 4.8 kpc; 47.1% of sky well sampled at 5 kpc",
+    "Thin layers are smeared to 680 pc along the line of sight at 5 kpc",
+    "Reddening behind the densest clouds may be underestimated"
+   ]
+  },
+  {
+   "id": "2612.46597",
+   "title": "Blind full-sky reconstruction of Galactic synchrotron polarization from Planck PR4 data with GNILC",
+   "field": "petrol",
+   "art": "clouds",
+   "cap": "Magnetized gas glowing across the sky (illustration)",
+   "sum": [
+    "Electrons spiralling in the Milky Way's magnetic field emit polarized radio light that hides the signal from the early Universe. The authors cleaned Planck maps of this glow without assuming how its brightness changes with frequency. The new full-sky maps have far less noise. They show that the spectrum truly varies from place to place, and is flatter along the Galactic plane."
+   ],
+   "did": [
+    "Planck PR4, 7 polarized channels, 30–353 GHz",
+    "First use of the blind GNILC method on polarized synchrotron",
+    "26 bright compact sources masked and filled in",
+    "Spectral index from 30 and 44 GHz in 48 regions, no priors"
+   ],
+   "found": [
+    "Full-sky Q and U maps at 34′ resolution",
+    "Noise power down by 1–2 orders of magnitude at ℓ > 100",
+    "Mean index −3.20 ± 0.01 (stat) ± 0.05 (sys); range −3.56 to −2.73",
+    "B-to-E ratio ≃ 0.21, stable across sky regions",
+    "EB correlation concentrated in the Galactic centre"
+   ],
+   "cav": [
+    "30–44 GHz lever arm is short: no test of spectral curvature",
+    "Spectral index map is coarse, ~29°",
+    "Galactic centre has the largest systematic uncertainties",
+    "Simulations show a small index bias, included in the systematics"
+   ]
+  },
+  {
+   "id": "2612.47134",
+   "title": "Stellar mass assembly in the first 700 Myr: rest-frame optical constraints at z_spec ~ 7.5–14.5 from full-depth JWST/MIRI imaging",
+   "field": "wine",
+   "art": "early",
+   "cap": "Young, bursty galaxies in the first 700 Myr (illustration)",
+   "sum": [
+    "How much stellar mass did the first galaxies hold? The authors stacked deep JWST/MIRI images of 185 galaxies with secure redshifts, which reach the visible light needed to weigh stars. Mass at a given UV brightness barely changes between z ~ 7.5 and 14.5, and is lower than earlier JWST estimates. Young, bursty star formation dominates the light."
+   ],
+   "did": [
+    "185 galaxies with spectroscopic z ~ 7.5–14.5 in six legacy fields",
+    "Full-depth MIRI 5.6–10 µm plus NIRCam 1.1–4.4 µm",
+    "Median stacks in redshift and M_(UV), fitted with four star-formation histories",
+    "Hβ and [O III] fluxes added at z ≲ 9"
+   ],
+   "found": [
+    "M_★–M_(UV) normalisation: no significant evolution",
+    "At M_(UV) = −20, masses 0.18–1.04 dex below published JWST relations",
+    "Specific SFR ~33 Gyr⁻¹, flat with time, above halo accretion at z ≲ 10",
+    "Mass-weighted ages 18–36 Myr at z ≲ 10",
+    "Line fluxes cut the mass spread between histories by ~25–45%"
+   ],
+   "cav": [
+    "An older population may be outshone, making masses too low",
+    "Assumed star-formation history still shifts mass by ~0.3 dex with lines",
+    "Highest-redshift bin relies partly on upper limits",
+    "Represents UV-bright, weakly dusty galaxies; may miss quiescent ones"
+   ]
+  },
+  {
+   "id": "2612.47072",
+   "title": "Line reverberation mapping of active galactic nuclei with Gaia DR4",
+   "field": "rust",
+   "art": "nucleus",
+   "cap": "Light echoes around an accreting black hole (illustration)",
+   "sum": [
+    "Gas near a black hole answers changes in its brightness with a delay, and that delay gives the size of the region and a route to the black hole mass. Measuring it usually takes long dedicated campaigns. The authors tested whether Gaia's repeated low-resolution spectra can do the job. They recovered 11 delays in nine bright, nearby active galaxies."
+   ],
+   "did": [
+    "1187 AGN from earlier campaigns; 412 selected for analysis",
+    "Gaia DR4 epoch BP/RP spectra over 66 months",
+    "Line light curves extracted by forward modelling the instrument",
+    "Lags from cross-correlation, tested with simulations and control stars"
+   ],
+   "found": [
+    "7 Hα and 4 Hβ delays in nine AGN",
+    "All at z < 0.4 and G < 17.5 mag; line S/N ≳ 10 favoured",
+    "Hα lags longer than Hβ in the two AGN with both",
+    "PG 1322+659 with ground data: Hβ delay 48 ± 10 days",
+    "No reliable delays for ultraviolet lines"
+   ],
+   "cav": [
+    "Continuum leaking into line light curves can bias lags short",
+    "Unclear cases need individual inspection",
+    "Sparse sampling and a ~2000-day baseline limit long delays",
+    "Quoted limits describe this sample, not strict Gaia detection limits"
+   ]
+  },
+  {
+   "id": "2612.47151",
+   "title": "Euclid DR1 Legacy Science on Ultracool Dwarfs: A Photometric Study of the Wide Survey",
+   "field": "blue",
+   "art": "stars",
+   "cap": "Faint cool dwarfs among the stars of the disc (illustration)",
+   "sum": [
+    "Ultracool dwarfs are the smallest stars and the brown dwarfs, too faint for most surveys to find in bulk. The authors searched about 1900 square degrees of Euclid images using colours alone. They list more than 28,000 L and T dwarf candidates, most of them new. Cooler types lie in a thinner layer of the Milky Way disc, as expected if they are younger on average."
+   ],
+   "did": [
+    "Euclid DR1 wide survey, ~1900 deg²; four bands",
+    "Gaussian mixture models trained on known dwarfs and background sources",
+    "Spectral types and distances estimated from photometry",
+    "Extra search of the 53 deg² deep fields"
+   ],
+   "found": [
+    "26,577 L and 1487 T candidates; 84% and 73% are new",
+    "Scale height 317 ± 9 pc (M7–M9), 263 ± 16 (L0–L3), 190 ± 24 (L4–L9)",
+    "Counts drop by a factor of four near L3, the stellar/substellar boundary",
+    "Gap among mid-T dwarfs suggests fast evolution after clouds clear"
+   ],
+   "cav": [
+    "Quasars and distant galaxies still contaminate the faint end",
+    "T dwarfs are probably the least complete",
+    "Distances assume every object has a typical field age",
+    "M-dwarf scale height depends on the assumed extended component"
+   ]
+  },
+  {
+   "id": "2612.46156",
+   "title": "Ultraviolet Color-Excess Conversion from GALEX NUV to CSST NUV and u Bands",
+   "field": "violet",
+   "art": "survey",
+   "cap": "Reddening mapped star by star across the sky (illustration)",
+   "sum": [
+    "China's planned space telescope, CSST, will observe in ultraviolet light, where dust dims stars strongly. The authors predict that dimming before launch by converting existing GALEX measurements to the CSST bands. The conversion changes with each star's temperature and dust column instead of staying fixed. The result covers about 11 million stellar records."
+   ],
+   "did": [
+    "GALEX NUV colour excesses from Yang et al. (2025)",
+    "Model spectra plus the Fitzpatrick (1999) extinction law",
+    "Conversion depends on stellar parameters and extinction",
+    "Errors from 1000 Monte Carlo draws per source"
+   ],
+   "found": [
+    "11,158,600 stellar records converted to CSST NUV and u",
+    "Typical uncertainty 0.133 mag (NUV) and 0.086 mag (u)",
+    "Ratios fall with temperature: about 0.40–0.80 (NUV), 0.20–0.60 (u)",
+    "Effective wavelength shifts: 200–400 Å in NUV, 50–100 Å in u"
+   ],
+   "cav": [
+    "Estimates are preliminary, made before any CSST observations",
+    "Restricted to stars of 4500–9000 K",
+    "R_V = 3.1 adopted for stars without a measured value"
+   ]
+  },
+  {
+   "id": "2612.46037",
+   "title": "From Dusk till Dawn: Gas Supply to a Single Supermassive Protostar during Fragmentation in a Fuzzy Dark Matter Core",
+   "field": "indigo",
+   "art": "clouds",
+   "cap": "Gas streaming toward one forming star (illustration)",
+   "sum": [
+    "Could a single star grow to over 100,000 Suns while its gas cloud breaks into pieces? The author calculates how much gas must be held in reserve to keep feeding it inside a trial core of fuzzy dark matter. A supply that rises with time needs less than half the reserve of a steady one. Almost all the gas that escapes the fragments must still be captured."
+   ],
+   "did": [
+    "Steady growth at 0.10 M☉/yr for 1.65 Myr",
+    "9 × 10^5 M☉ of gas enters at 64 pc over 3 Myr",
+    "Mass-budget conditions for continuous feeding from a reservoir at 0.1 pc"
+   ],
+   "found": [
+    "Reserve needed: ~21,000 M☉ (constant inflow), ~9200 M☉ (rising flux)",
+    "~29% of the gas bypasses fragments during slow contraction",
+    "That share rises to 80% for faster, virial contraction",
+    "Near the capture limit, allowed start times span only a few thousand years"
+   ],
+   "cav": [
+    "Particle mass lies below recent Lyman-α limits for pure fuzzy dark matter",
+    "1 Myr transit from 8.21 to 0.1 pc is prescribed, not computed",
+    "Reserve values assume full capture and no gas returned by fragments",
+    "Real capture fraction and flow to the stellar surface remain uncertain"
+   ]
+  }
+ ],
+ "rest": [
+  {
+   "id": "2612.45433",
+   "title": "Revisiting V375 Cep and NGC 7142 in the Gaia Era: An Eclipsing Binary and Its Open Cluster Environment"
+  }
+ ]
+}
